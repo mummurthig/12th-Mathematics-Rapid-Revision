@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 12 Maths — Rapid Revision</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1117;
+    --ink2: #2a2d3a;
+    --muted: #6b7280;
+    --faint: #f4f5f7;
+    --border: #e5e7eb;
+    --card: #ffffff;
+    --page: #fafafa;
+    --accent: #1d4ed8;
+    --accent2: #0891b2;
+    --gold: #b45309;
+    --rose: #be123c;
+    --green: #15803d;
+    --purple: #7c3aed;
+    --orange: #c2410c;
+    --teal: #0f766e;
+    --slate: #475569;
+    --r: 10px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--page);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--faint); }
+  ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    background-image:
+      radial-gradient(ellipse 80% 60% at 20% 30%, rgba(29,78,216,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 70%, rgba(8,145,178,0.18) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='1' fill='rgba(255,255,255,0.04)'/%3E%3C/svg%3E");
+    padding: 4rem 2rem 5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 60px;
+    background: var(--page);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 100px;
+    padding: 5px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+  .hero-eyebrow span { color: #60a5fa; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    margin-bottom: .75rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, #60a5fa, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.5);
+    font-size: .95rem;
+    font-style: italic;
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+  }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-n {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 900;
+    color: #60a5fa; display: block; line-height: 1;
+  }
+  .stat-l {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: .12em;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── SEARCH + NAV ── */
+  .sticky-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,250,250,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: .75rem 1.5rem;
+  }
+  .search-row {
+    max-width: 960px; margin: 0 auto 0.6rem;
+    position: relative;
+  }
+  .search-row input {
+    width: 100%;
+    padding: .6rem 1rem .6rem 2.5rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Source Serif 4', serif;
+    font-size: .875rem;
+    color: var(--ink);
+    background: var(--card);
+    outline: none;
+    transition: border .2s, box-shadow .2s;
+  }
+  .search-row input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(29,78,216,.1);
+  }
+  .search-icon {
+    position: absolute; left: .75rem; top: 50%; transform: translateY(-50%);
+    font-size: .85rem; color: var(--muted); pointer-events: none;
+  }
+  .chips {
+    display: flex; gap: .4rem;
+    max-width: 960px; margin: 0 auto;
+    overflow-x: auto; padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    white-space: nowrap;
+    padding: .3rem .85rem;
+    border-radius: 100px;
+    border: 1.5px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .04em;
+    cursor: pointer;
+    color: var(--muted);
+    background: var(--card);
+    transition: all .18s;
+    flex-shrink: 0;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  /* ── LAYOUT ── */
+  .wrap { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+
+  /* ── SECTION LABEL ── */
+  .sec-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem; letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 2.5rem 0 1rem;
+    display: flex; align-items: center; gap: .75rem;
+  }
+  .sec-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* ── FORMULA CARD ── */
+  .formula-card {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1.5px solid #fcd34d;
+    border-radius: var(--r);
+    padding: 1.75rem;
+    margin-bottom: 1rem;
+  }
+  .formula-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+  }
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: .75rem;
+  }
+  .ftopic {
+    background: rgba(255,255,255,0.8);
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: .9rem 1rem;
+  }
+  .ftopic h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .68rem; letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: .5rem;
+  }
+  .ftopic p {
+    font-size: .8rem;
+    color: #78350f;
+    line-height: 1.8;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── CHAPTER CARD ── */
+  .ch-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r);
+    overflow: hidden;
+    margin-bottom: 1rem;
+    transition: box-shadow .2s;
+  }
+  .ch-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.07); }
+  .ch-head {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background .15s;
+  }
+  .ch-head:hover { background: var(--faint); }
+  .ch-ico {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+  }
+  .ch-info { flex: 1; min-width: 0; }
+  .ch-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--ink);
+  }
+  .ch-sub {
+    font-size: .76rem; color: var(--muted);
+    margin-top: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ch-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .68rem;
+    padding: 3px 10px;
+    border-radius: 100px;
+    flex-shrink: 0;
+  }
+  .ch-arr {
+    color: var(--muted); font-size: .8rem;
+    transition: transform .3s;
+    flex-shrink: 0;
+  }
+  .ch-arr.open { transform: rotate(180deg); }
+  .ch-body { display: none; border-top: 1.5px solid var(--border); }
+  .ch-body.open { display: block; }
+
+  /* ── Q&A ── */
+  .qa { border-bottom: 1px solid var(--faint); }
+  .qa:last-child { border-bottom: none; }
+  .qa-q {
+    display: flex; align-items: flex-start; gap: .9rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .qa-q:hover { background: #f9fafb; }
+  .q-num {
+    min-width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .72rem; font-weight: 500;
+    color: #fff; flex-shrink: 0; margin-top: 2px;
+  }
+  .q-txt {
+    flex: 1;
+    font-size: .9rem; font-weight: 600;
+    color: var(--ink2); line-height: 1.5;
+  }
+  .q-arr { color: var(--muted); font-size: .75rem; flex-shrink: 0; margin-top: 4px; transition: transform .3s; }
+  .q-arr.open { transform: rotate(180deg); }
+
+  .qa-ans {
+    display: none;
+    padding: .25rem 1.25rem 1.1rem 4rem;
+    background: #f9fafb;
+    border-top: 1px solid var(--faint);
+  }
+  .qa-ans.open { display: block; }
+  .steps { list-style: none; }
+  .steps li {
+    position: relative;
+    padding: .3rem 0 .3rem 1.4rem;
+    font-size: .84rem;
+    color: var(--slate);
+    line-height: 1.65;
+    border-left: 2px solid transparent;
+  }
+  .steps li::before {
+    content: '→';
+    position: absolute; left: .35rem;
+    color: var(--accent); font-size: .75rem; top: .38rem;
+  }
+  .steps li.ans-line {
+    margin-top: .5rem;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 3px solid var(--green);
+    border-radius: 6px;
+    padding: .5rem .75rem .5rem 1.1rem;
+    color: #166534;
+    font-weight: 600;
+    font-size: .85rem;
+  }
+  .steps li.ans-line::before { content: '✓'; color: var(--green); left: .3rem; top: .5rem; }
+
+  /* ── EXPECTED ── */
+  .expected-card {
+    background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+    border: 1.5px solid #fca5a5;
+    border-radius: var(--r);
+    padding: 1.75rem;
+  }
+  .expected-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--rose); margin-bottom: 1.25rem;
+  }
+  .exp-item {
+    background: rgba(255,255,255,0.8);
+    border: 1px solid #fecdd3;
+    border-radius: 8px;
+    padding: .9rem 1rem;
+    margin-bottom: .6rem;
+  }
+  .exp-item:last-child { margin-bottom: 0; }
+  .exp-q {
+    display: flex; align-items: flex-start; gap: .6rem;
+    margin-bottom: .4rem;
+  }
+  .exp-qn {
+    background: var(--rose); color: #fff;
+    min-width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .68rem; font-weight: 500;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .exp-qtxt {
+    font-size: .875rem; font-weight: 600;
+    color: #9f1239; line-height: 1.5;
+  }
+  .exp-atxt {
+    font-size: .82rem; color: var(--slate);
+    line-height: 1.7; padding-left: 2rem;
+    font-style: italic;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center; padding: 3rem 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted); font-size: .85rem;
+  }
+  .footer strong { color: var(--ink); font-weight: 600; }
+
+  /* ── CHAPTER COLOURS ── */
+  .c1 .ch-ico { background: #eff6ff; color: #1d4ed8; }
+  .c1 .ch-badge { background: #dbeafe; color: #1d4ed8; }
+  .c1 .q-num { background: #1d4ed8; }
+  .c2 .ch-ico { background: #f0fdfa; color: #0f766e; }
+  .c2 .ch-badge { background: #ccfbf1; color: #0f766e; }
+  .c2 .q-num { background: #0f766e; }
+  .c3 .ch-ico { background: #f5f3ff; color: #7c3aed; }
+  .c3 .ch-badge { background: #ede9fe; color: #7c3aed; }
+  .c3 .q-num { background: #7c3aed; }
+  .c4 .ch-ico { background: #fff7ed; color: #c2410c; }
+  .c4 .ch-badge { background: #ffedd5; color: #c2410c; }
+  .c4 .q-num { background: #c2410c; }
+  .c5 .ch-ico { background: #f0fdf4; color: #15803d; }
+  .c5 .ch-badge { background: #dcfce7; color: #15803d; }
+  .c5 .q-num { background: #15803d; }
+  .c6 .ch-ico { background: #eff6ff; color: #1d4ed8; }
+  .c6 .ch-badge { background: #dbeafe; color: #1d4ed8; }
+  .c6 .q-num { background: #1d4ed8; }
+  .c7 .ch-ico { background: #fdf2f8; color: #be185d; }
+  .c7 .ch-badge { background: #fce7f3; color: #be185d; }
+  .c7 .q-num { background: #be185d; }
+  .c8 .ch-ico { background: #f8fafc; color: #475569; }
+  .c8 .ch-badge { background: #f1f5f9; color: #475569; }
+  .c8 .q-num { background: #475569; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: fadeUp .5s ease both; }
+  .hero h1 { animation: fadeUp .5s .1s ease both; }
+  .hero-sub { animation: fadeUp .5s .2s ease both; }
+  .hero-stats { animation: fadeUp .5s .3s ease both; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 3rem 1.25rem 4rem; }
+    .hero-stats { gap: 1.5rem; }
+    .formula-grid { grid-template-columns: 1fr; }
+    .wrap { padding: 1.5rem 1rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-eyebrow">📚 Tamil Nadu State Board &nbsp;|&nbsp; <span>Class 12</span></div>
+  <h1>Mathematics<br><em>Rapid Revision</em></h1>
+  <p class="hero-sub">Complete study guide with step-by-step answers for the Public Exam</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-n">8</span><span class="stat-l">Chapters</span></div>
+    <div class="stat"><span class="stat-n">50+</span><span class="stat-l">Questions</span></div>
+    <div class="stat"><span class="stat-n">15</span><span class="stat-l">Expected Qs</span></div>
+    <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Answered</span></div>
+  </div>
+</header>
+
+<!-- STICKY NAV -->
+<div class="sticky-nav">
+  <div class="search-row">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search topics, questions, formulas…" oninput="filterAll(this.value)">
+  </div>
+  <div class="chips" id="chips">
+    <div class="chip active" onclick="showAll(this)">All</div>
+    <div class="chip" onclick="showOnly('formulas',this)">📐 Formulas</div>
+    <div class="chip" onclick="showOnly('ch0',this)">Matrices</div>
+    <div class="chip" onclick="showOnly('ch1',this)">Complex Numbers</div>
+    <div class="chip" onclick="showOnly('ch2',this)">Diff. Calculus</div>
+    <div class="chip" onclick="showOnly('ch3',this)">Integration</div>
+    <div class="chip" onclick="showOnly('ch4',this)">Diff. Equations</div>
+    <div class="chip" onclick="showOnly('ch5',this)">Vectors</div>
+    <div class="chip" onclick="showOnly('ch6',this)">Probability</div>
+    <div class="chip" onclick="showOnly('ch7',this)">Discrete Maths</div>
+    <div class="chip" onclick="showOnly('expected',this)">🎯 Expected Qs</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="wrap">
+
+  <!-- FORMULA -->
+  <div class="sec-label">📐 Formula Quick Reference</div>
+  <div id="formulas">
+  <div class="formula-card">
+    <h2>⚡ Last-Minute Formula Sheet</h2>
+    <div class="formula-grid">
+      <div class="ftopic">
+        <h4>Matrices &amp; Determinants</h4>
+        <p>A⁻¹ = Adj(A)/|A|<br>|AB| = |A|·|B|<br>Cramer: x=Dx/D, y=Dy/D<br>C-H: A satisfies p(λ)=0<br>Rank = non-zero rows (REF)</p>
+      </div>
+      <div class="ftopic">
+        <h4>Complex Numbers</h4>
+        <p>|z|=√(a²+b²)<br>arg=arctan(b/a)<br>De Moivre: (cosθ+i sinθ)ⁿ<br>1+ω+ω²=0<br>Polar: z=r·e^(iθ)</p>
+      </div>
+      <div class="ftopic">
+        <h4>Differential Calculus</h4>
+        <p>Product: (uv)'=uv'+vu'<br>Chain: dy/dx=(dy/du)(du/dx)<br>Rolle's: f(a)=f(b)⟹f'(c)=0<br>MVT: f'(c)=[f(b)−f(a)]/(b−a)</p>
+      </div>
+      <div class="ftopic">
+        <h4>Integration</h4>
+        <p>∫xⁿ=xⁿ⁺¹/(n+1)+C<br>ILATE: ∫uv=u∫v−∫(u'∫v)<br>∫1/(1+x²)=arctan(x)+C<br>Even/Odd definite shortcuts</p>
+      </div>
+      <div class="ftopic">
+        <h4>Diff. Equations</h4>
+        <p>Linear: IF=e^∫P dx<br>y·IF=∫Q·IF dx + C<br>Homogeneous: y=vx<br>Separable: f(x)dx=g(y)dy</p>
+      </div>
+      <div class="ftopic">
+        <h4>Vector Algebra</h4>
+        <p>a·b=|a||b|cosθ<br>|a×b|=|a||b|sinθ<br>[a b c]=0 ⟹ coplanar<br>Proj: (a·b)/|b|</p>
+      </div>
+      <div class="ftopic">
+        <h4>Probability</h4>
+        <p>Binomial: P(X=r)=ⁿCᵣpʳqⁿ⁻ʳ<br>Mean=np, Var=npq<br>Poisson: e⁻λ·λʳ/r!, Mean=λ<br>Bayes: P(Aᵢ|B)=P(Aᵢ)P(B|Aᵢ)/Σ...</p>
+      </div>
+      <div class="ftopic">
+        <h4>Discrete Maths</h4>
+        <p>De Morgan: (A∪B)'=A'∩B'<br>Group: closure+assoc+id+inv<br>Identity: a*e=a<br>Inverse: a*a⁻¹=identity</p>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- CHAPTERS -->
+  <div class="sec-label">📖 Chapter-Wise Questions &amp; Answers</div>
+  <div id="chapters"></div>
+
+  <!-- EXPECTED -->
+  <div class="sec-label">🎯 Most Expected Exam Questions</div>
+  <div id="expected">
+  <div class="expected-card">
+    <h2>15 High-Probability Public Exam Questions</h2>
+    <div id="expList"></div>
+  </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <p><strong>Best of luck!</strong> — Study smart, stay calm, attempt every question. 🍀</p>
+  <p style="margin-top:.5rem;font-size:.78rem">Tamil Nadu State Board &nbsp;|&nbsp; Class 12 Mathematics Public Exam Revision</p>
+</footer>
+
+<script>
+const CHAPTERS = [
+  { id:'ch0', cls:'c1', icon:'⊞', title:'Applications of Matrices & Determinants', sub:'Inverse · Eigenvalues · Cramer\'s Rule · Consistency · Rank',
+    qas:[
+      {q:'Find inverse of A = [[2,1],[5,3]] using the adjoint formula.',
+       steps:['|A| = (2)(3) − (1)(5) = 6 − 5 = 1','Adj(A): swap main diagonal, negate off-diagonal → [[3,−1],[−5,2]]','A⁻¹ = Adj(A) / |A| = [[3,−1],[−5,2]] / 1'],
+       ans:'A⁻¹ = [[3, −1], [−5, 2]]'},
+      {q:'Find A⁻¹ using Cayley-Hamilton theorem for A = [[1,2],[3,4]].',
+       steps:['Characteristic equation: λ² − (trace)λ + |A| = 0 → λ² − 5λ − 2 = 0','By Cayley-Hamilton: A² − 5A − 2I = 0','Multiply both sides by A⁻¹: A − 5I − 2A⁻¹ = 0 → 2A⁻¹ = A − 5I','A − 5I = [[1−5, 2],[3, 4−5]] = [[−4, 2],[3, −1]]'],
+       ans:'A⁻¹ = [[−2, 1], [3/2, −1/2]]'},
+      {q:"Solve using Cramer's Rule: x+y+z=6, 2x+y−z=1, x−y+2z=5.",
+       steps:['D = |1 1 1; 2 1 −1; 1 −1 2| = 1(2−1) − 1(4+1) + 1(−2−1) = −7','Dx = |6 1 1; 1 1 −1; 5 −1 2| = 6−7−6 = −7','Dy = |1 6 1; 2 1 −1; 1 5 2| = 7−30+9 = −14','Dz = |1 1 6; 2 1 1; 1 −1 5| = 6−9−18 = −21','x = Dx/D = 1, y = Dy/D = 2, z = Dz/D = 3'],
+       ans:'x = 1,  y = 2,  z = 3'},
+      {q:'Find rank of A = [[1,2,3],[2,4,6],[3,6,9]].',
+       steps:['R₂ = R₂ − 2R₁  and  R₃ = R₃ − 3R₁','Result: [[1,2,3],[0,0,0],[0,0,0]]','Only 1 non-zero row in row-echelon form'],
+       ans:'Rank(A) = 1'},
+      {q:'Find eigenvalues of A = [[4,1],[2,3]].',
+       steps:['Set |A − λI| = 0: |(4−λ) 1; 2 (3−λ)| = 0','Expand: (4−λ)(3−λ) − 2 = 0 → λ² − 7λ + 10 = 0','Factor: (λ−5)(λ−2) = 0'],
+       ans:'Eigenvalues: λ = 5  and  λ = 2'},
+      {q:'Test consistency: x+2y=4,  2x+4y=8.',
+       steps:['Augmented matrix: [[1,2|4],[2,4|8]]','R₂ = R₂ − 2R₁ → [[1,2|4],[0,0|0]]','ρ(A) = ρ([A|B]) = 1 < n = 2'],
+       ans:'Infinitely many solutions — system is consistent and dependent'},
+    ]},
+  { id:'ch1', cls:'c2', icon:'ℂ', title:'Complex Numbers', sub:'Modulus · Argument · De Moivre · Roots of Unity · Locus',
+    qas:[
+      {q:'Simplify (3+4i)/(1−2i) to a+ib form.',
+       steps:['Multiply numerator and denominator by conjugate (1+2i)','Numerator: (3+4i)(1+2i) = 3+6i+4i+8i² = −5+10i','Denominator: 1² + 2² = 5'],
+       ans:'(−5+10i)/5 = −1 + 2i'},
+      {q:'Find modulus and argument of z = −1+i.',
+       steps:['|z| = √((−1)² + 1²) = √2','Reference angle = arctan(1/1) = π/4','z is in 2nd quadrant (Re<0, Im>0) → arg = π − π/4 = 3π/4'],
+       ans:'|z| = √2,  arg(z) = 3π/4 (135°)'},
+      {q:'Find the cube roots of unity.',
+       steps:['Solve z³ = 1 → (z−1)(z²+z+1) = 0','z = 1  or  z = [−1 ± √(1−4)] / 2 = (−1 ± i√3)/2','ω = (−1+i√3)/2,  ω² = (−1−i√3)/2','Key property: 1 + ω + ω² = 0  and  ω³ = 1'],
+       ans:'Cube roots of unity: 1, ω, ω²  with  1 + ω + ω² = 0'},
+      {q:'Convert z = 1 + i√3 to polar form.',
+       steps:['r = |z| = √(1+3) = 2','θ = arctan(√3/1) = π/3 (1st quadrant)'],
+       ans:'z = 2(cos π/3 + i sin π/3)'},
+      {q:'Find locus of z if |z−1| = |z+1|.',
+       steps:['Let z = x+iy. Then (x−1)²+y² = (x+1)²+y²','x²−2x+1 = x²+2x+1 → −4x = 0 → x = 0'],
+       ans:'Locus is x = 0 (the y-axis) — perpendicular bisector of (−1,0) and (1,0)'},
+      {q:'Find (1+i)⁸ using De Moivre\'s Theorem.',
+       steps:['(1+i) in polar: r = √2, θ = π/4','(1+i)⁸ = (√2)⁸ × (cos 2π + i sin 2π) = 16 × (1 + 0i)'],
+       ans:'(1+i)⁸ = 16'},
+    ]},
+  { id:'ch2', cls:'c3', icon:'∂', title:'Applications of Differential Calculus', sub:'Tangent · Normal · Maxima/Minima · Rolle\'s · MVT · Rate of Change',
+    qas:[
+      {q:'Find tangent and normal to y = x² at (2,4).',
+       steps:['dy/dx = 2x → slope at x=2 is m = 4','Tangent: y − 4 = 4(x−2) → y = 4x − 4','Normal slope = −1/4','Normal: y − 4 = −(1/4)(x−2) → x + 4y = 18'],
+       ans:'Tangent: y = 4x − 4  |  Normal: x + 4y = 18'},
+      {q:"Verify Rolle's Theorem for f(x) = sin x on [0, π].",
+       steps:['f(0) = 0 and f(π) = 0 → f(a) = f(b) ✓','sin x is continuous on [0,π] and differentiable on (0,π) ✓',"f'(x) = cos x = 0 → x = π/2",'π/2 ∈ (0,π) ✓'],
+       ans:"Rolle's Theorem verified with c = π/2"},
+      {q:'Find intervals of increase/decrease for f(x) = x³ − 3x + 2.',
+       steps:["f'(x) = 3x² − 3 = 3(x−1)(x+1)",'Critical points: x = −1 and x = 1','x < −1: f\'(x) = + → Increasing','−1 < x < 1: f\'(x) = − → Decreasing','x > 1: f\'(x) = + → Increasing'],
+       ans:'Increasing on (−∞,−1) ∪ (1,∞)  |  Decreasing on (−1,1)'},
+      {q:'Find local max/min of f(x) = x³ − 6x² + 9x + 2.',
+       steps:["f'(x) = 3x² − 12x + 9 = 3(x−1)(x−3) = 0 → x=1, x=3","f''(x) = 6x − 12","At x=1: f''(1) = −6 < 0 → Local MAX, f(1) = 6","At x=3: f''(3) = 6 > 0 → Local MIN, f(3) = 2"],
+       ans:'Local maximum = 6 at x=1  |  Local minimum = 2 at x=3'},
+      {q:"Circle's radius increases at 2 cm/s. Rate of change of area when r=5 cm.",
+       steps:['A = πr²  →  dA/dt = 2πr·(dr/dt)','dr/dt = 2 cm/s, r = 5 cm','dA/dt = 2 × π × 5 × 2 = 20π'],
+       ans:'Rate of change of area = 20π cm²/s ≈ 62.8 cm²/s'},
+      {q:'Apply MVT to f(x) = x² on [1, 3].',
+       steps:['f continuous and differentiable ✓','f\'(c) = [f(3)−f(1)]/(3−1) = (9−1)/2 = 4','2c = 4 → c = 2','c = 2 ∈ (1,3) ✓'],
+       ans:'MVT verified with c = 2'},
+    ]},
+  { id:'ch3', cls:'c4', icon:'∫', title:'Integrals & Applications', sub:'By Parts · Partial Fractions · Area · Volume · Properties',
+    qas:[
+      {q:'Evaluate ∫ x·eˣ dx.',
+       steps:['By parts (ILATE): u=x, dv=eˣdx → du=dx, v=eˣ','∫x·eˣ dx = x·eˣ − ∫eˣ dx = x·eˣ − eˣ + C'],
+       ans:'eˣ(x − 1) + C'},
+      {q:'Evaluate ∫ 1/(x²−5x+6) dx.',
+       steps:['Factor: x²−5x+6 = (x−2)(x−3)','Partial fractions: A/(x−2) + B/(x−3) → A=−1, B=1','∫ [−1/(x−2) + 1/(x−3)] dx'],
+       ans:'ln|x−3| − ln|x−2| + C  =  ln|(x−3)/(x−2)| + C'},
+      {q:'Evaluate ∫ sin²(x) dx.',
+       steps:['Identity: sin²x = (1 − cos 2x)/2','∫(1−cos 2x)/2 dx = x/2 − (1/4)sin 2x + C'],
+       ans:'x/2 − sin(2x)/4 + C'},
+      {q:'Find area bounded by y = x² and y = x.',
+       steps:['Intersections: x² = x → x=0, x=1','On [0,1]: line y=x lies above parabola y=x²','Area = ∫₀¹(x−x²)dx = [x²/2 − x³/3]₀¹ = 1/2 − 1/3 = 1/6'],
+       ans:'Area = 1/6 square units'},
+      {q:'Evaluate ∫₀^(π/2) sin x/(sin x+cos x) dx using properties.',
+       steps:['Let I = ∫₀^(π/2) sin x/(sin x+cos x) dx  ...(1)','Replace x by π/2−x: I = ∫₀^(π/2) cos x/(cos x+sin x) dx  ...(2)','Add (1)+(2): 2I = ∫₀^(π/2) 1 dx = π/2'],
+       ans:'I = π/4'},
+      {q:'Volume of solid: y = √x rotated about x-axis, x=0 to x=4.',
+       steps:['Disc method: V = π ∫₀⁴ y² dx','y² = x → V = π ∫₀⁴ x dx = π[x²/2]₀⁴ = π × 8'],
+       ans:'Volume = 8π cubic units ≈ 25.13 units³'},
+    ]},
+  { id:'ch4', cls:'c5', icon:'dy', title:'Ordinary Differential Equations', sub:'Order/Degree · Variable Separable · Linear · Homogeneous · Formation',
+    qas:[
+      {q:'Solve: dy/dx = y/x (Variable Separable).',
+       steps:['Separate: dy/y = dx/x','Integrate: ln|y| = ln|x| + ln|C|'],
+       ans:'y = Cx  (family of lines through origin)'},
+      {q:'Solve: dy/dx + y = eˣ (Linear 1st Order).',
+       steps:['P=1, Q=eˣ → IF = e^∫1dx = eˣ','Multiply both sides by eˣ: d/dx[y·eˣ] = e²ˣ','Integrate: y·eˣ = e²ˣ/2 + C'],
+       ans:'y = eˣ/2 + C·e⁻ˣ'},
+      {q:'Solve: dy/dx = (x+y)/(x−y) (Homogeneous).',
+       steps:['Substitute y=vx → dy/dx = v + x·dv/dx','v + x·dv/dx = (1+v)/(1−v)','x·dv/dx = (1+v²)/(1−v)','Separate: (1−v)/(1+v²)dv = dx/x','Integrate: arctan(v) − ½ln(1+v²) = ln|x| + C','Replace v = y/x'],
+       ans:'arctan(y/x) − ½ln(1+(y/x)²) = ln|x| + C'},
+      {q:'Solve: (1+x²)dy/dx + 2xy = 4x².',
+       steps:['Divide by (1+x²): dy/dx + [2x/(1+x²)]y = 4x²/(1+x²)','IF = e^∫[2x/(1+x²)]dx = e^ln(1+x²) = (1+x²)','Multiply: d/dx[y(1+x²)] = 4x²','Integrate: y(1+x²) = 4x³/3 + C'],
+       ans:'y(1+x²) = 4x³/3 + C'},
+      {q:'Find order and degree of: (y″)² + 3y′ + y = 0.',
+       steps:['Highest derivative = y″ → Order = 2','Power of y″ = 2 → Degree = 2'],
+       ans:'Order = 2,  Degree = 2'},
+      {q:'Form the DE for y = Ae²ˣ + Be⁻³ˣ.',
+       steps:["y' = 2Ae²ˣ − 3Be⁻³ˣ","y'' = 4Ae²ˣ + 9Be⁻³ˣ","Eliminate A, B by linear combination of y, y', y''"],
+       ans:"y'' + y' − 6y = 0"},
+    ]},
+  { id:'ch5', cls:'c6', icon:'→', title:'Applications of Vector Algebra', sub:'Dot/Cross Product · Coplanarity · Shortest Distance · Planes',
+    qas:[
+      {q:'Find angle between a=2i+j−k and b=i−j+2k.',
+       steps:['a·b = (2)(1)+(1)(−1)+(−1)(2) = −1','|a| = √6,  |b| = √6','cos θ = −1/(√6·√6) = −1/6'],
+       ans:'θ = cos⁻¹(−1/6) ≈ 99.6°'},
+      {q:'Area of triangle with A(1,2,3), B(2,3,1), C(3,1,2).',
+       steps:['AB = i+j−2k,  AC = 2i−j−k','AB×AC = −3i−3j−3k','|AB×AC| = √(9+9+9) = 3√3'],
+       ans:'Area = ½|AB×AC| = 3√3/2 square units'},
+      {q:'Show a=i+2j+3k, b=2i−j+k, c=3i+j+4k are coplanar.',
+       steps:['Compute [a b c] = a·(b×c)','b×c = −5i−5j+5k','a·(b×c) = −5−10+15 = 0'],
+       ans:'[a b c] = 0 → Vectors are COPLANAR ✓'},
+      {q:'Shortest distance between lines r=i+2j+k+t(2i+j+2k) and r=2i+j−k+s(3i+5j+2k).',
+       steps:['a₂−a₁ = i−j−2k','b₁×b₂ = −8i+2j+7k,  |b₁×b₂| = √117','d = |(a₂−a₁)·(b₁×b₂)| / |b₁×b₂| = |−8−2−14|/√117 = 24/√117'],
+       ans:'Shortest distance = 24/√117 = 8√13/13 units'},
+      {q:'Equation of plane through (1,2,3) with normal n=2i+3j−k.',
+       steps:['Formula: a(x−x₀)+b(y−y₀)+c(z−z₀)=0','2(x−1)+3(y−2)−1(z−3)=0','2x−2+3y−6−z+3=0'],
+       ans:'2x + 3y − z = 5'},
+      {q:'Angle between planes x+2y+2z=5 and 3x+3y+z=1.',
+       steps:['n₁=(1,2,2), n₂=(3,3,1)','n₁·n₂ = 3+6+2 = 11','|n₁|=3, |n₂|=√19','cos θ = 11/(3√19)'],
+       ans:'θ = cos⁻¹(11/3√19)'},
+    ]},
+  { id:'ch6', cls:'c7', icon:'P', title:'Probability Distributions', sub:'E(X) · Var(X) · Binomial · Poisson · Bayes · Continuous RV',
+    qas:[
+      {q:'Find E(X) and Var(X) for X=[1,2,3], P=[1/4, 1/2, 1/4].',
+       steps:['E(X) = 1(¼)+2(½)+3(¼) = ¼+1+¾ = 2','E(X²) = 1(¼)+4(½)+9(¼) = ¼+2+9/4 = 9/2 = 4.5','Var(X) = E(X²) − [E(X)]² = 4.5 − 4 = 0.5'],
+       ans:'E(X) = 2,  Var(X) = 0.5,  SD = 1/√2'},
+      {q:'Binomial: Fair coin tossed 6 times. Find P(exactly 4 heads).',
+       steps:['n=6, p=q=½, r=4','P(X=4) = ⁶C₄ × (½)⁴ × (½)² = 15 × 1/16 × 1/4'],
+       ans:'P(X=4) = 15/64 ≈ 0.234'},
+      {q:'Poisson: Average 3 calls/min. Find P(exactly 5 calls).',
+       steps:['λ=3, r=5','P(X=5) = e⁻³ × 3⁵/5! = e⁻³ × 243/120'],
+       ans:'P(X=5) = 243e⁻³/120 ≈ 0.101'},
+      {q:'Bayes: 3 machines (50%,30%,20%), defect rates 2%,3%,4%. Find P(defective came from M₁).',
+       steps:['P(D) = 0.5×0.02 + 0.3×0.03 + 0.2×0.04 = 0.01+0.009+0.008 = 0.027','P(M₁|D) = P(M₁)·P(D|M₁)/P(D) = 0.01/0.027'],
+       ans:'P(M₁|D) = 10/27 ≈ 0.370'},
+      {q:'Find mean and variance for Binomial(n=10, p=1/3).',
+       steps:['q = 1−(1/3) = 2/3','Mean = np = 10/3','Variance = npq = 10×(1/3)×(2/3) = 20/9'],
+       ans:'Mean = 10/3,  Variance = 20/9'},
+      {q:'PDF f(x)=kx for 0≤x≤2, else 0. Find k and E(X).',
+       steps:['Normalization: ∫₀² kx dx = 1 → k[x²/2]₀² = 1 → 2k=1 → k=1/2','E(X) = ∫₀² x·(x/2) dx = ½[x³/3]₀² = ½×8/3 = 4/3'],
+       ans:'k = 1/2,  E(X) = 4/3'},
+    ]},
+  { id:'ch7', cls:'c8', icon:'∧', title:'Discrete Mathematics', sub:"De Morgan's Law · Groups · Truth Tables · Identity · Inverse",
+    qas:[
+      {q:"Verify De Morgan's Law: A={1,2,3}, B={2,3,4}, U={1,2,3,4,5}.",
+       steps:['A∪B = {1,2,3,4} → (A∪B)\' = {5}','A\' = {4,5},  B\' = {1,5}','A\'∩B\' = {5}','(A∪B)\' = A\'∩B\' = {5} ✓'],
+       ans:"De Morgan's Law verified ✓"},
+      {q:'For a★b = a+b+ab, find identity and inverse elements.',
+       steps:['Identity e: a★e=a → a+e+ae=a → e(1+a)=0 → e=0','Verify: a★0 = a+0+0 = a ✓','Inverse a⁻¹: a★a⁻¹=0 → a+a⁻¹+a·a⁻¹=0 → a⁻¹(1+a)=−a'],
+       ans:'Identity = 0  |  Inverse of a = −a/(1+a),  a ≠ −1'},
+      {q:'Check if a★b = a+b+ab is commutative and associative.',
+       steps:['Commutative: a★b = a+b+ab = b+a+ba = b★a ✓','Associative: expand (a★b)★c and a★(b★c) both = a+b+c+ab+ac+bc+abc ✓'],
+       ans:'Operation ★ is both COMMUTATIVE and ASSOCIATIVE'},
+      {q:'Define a Group. Verify (ℤ, +) is a group.',
+       steps:['Group axioms: (1) Closure (2) Associativity (3) Identity (4) Inverse','(ℤ,+): a+b∈ℤ ✓,  (a+b)+c=a+(b+c) ✓,  a+0=a ✓,  a+(−a)=0 ✓'],
+       ans:'(ℤ, +) satisfies all 4 axioms → It is a GROUP'},
+      {q:'Construct truth table for p→q and verify p→q ≡ ¬p∨q.',
+       steps:['(T,T): p→q=T, ¬p∨q=T ✓','(T,F): p→q=F, ¬p∨q=F ✓','(F,T): p→q=T, ¬p∨q=T ✓','(F,F): p→q=T, ¬p∨q=T ✓'],
+       ans:'p→q ≡ ¬p∨q verified by truth table ✓'},
+    ]},
+];
+
+const EXPECTED = [
+  {q:'Find A⁻¹ using Cayley-Hamilton for A = [[1,2],[3,4]].',a:'Char. eqn: λ²−5λ−2=0. By C-H: A²−5A−2I=0. Multiply by A⁻¹: 2A⁻¹=A−5I. A⁻¹ = [[−2,1],[3/2,−1/2]]'},
+  {q:'Solve x+y+z=6, 2x+y−z=1, x−y+2z=5 using matrix inversion.',a:'Form AX=B. Find A⁻¹. Solution: x=1, y=2, z=3. Verify in all 3 equations.'},
+  {q:'Find |z| and arg(z) for z = (1+i√3)/(1−i).',a:'r₁=2,θ₁=π/3; r₂=√2,θ₂=−π/4. |z|=√2. arg(z)=π/3+π/4=7π/12'},
+  {q:'Prove 1+ω+ω²=0 where ω is a complex cube root of unity.',a:'ω satisfies z³−1=0 → (z−1)(z²+z+1)=0. For ω≠1: ω²+ω+1=0 → 1+ω+ω²=0. Also sum of roots of z³−1 equals 0.'},
+  {q:'Find tangent and normal to y = x³−3x at x = 2.',a:'y(2)=2. y\'=3x²−3=9 at x=2. Tangent: y=9x−16. Normal: x+9y=20'},
+  {q:"Verify Rolle's Theorem for f(x) = sin x on [0, π].",a:'f(0)=f(π)=0 ✓. Continuous and differentiable ✓. f\'(x)=cos x=0 → x=π/2 ∈ (0,π) ✓. Verified, c=π/2.'},
+  {q:'Evaluate ∫(x²+1)/(x⁴+1) dx.',a:'Divide by x²: ∫(1+1/x²)/(x²+1/x²)dx. Let t=x−1/x, dt=(1+1/x²)dx. Denominator=t²+2. Answer: (1/√2)arctan(t/√2)+C'},
+  {q:'Find area enclosed by y²=4x and x=1.',a:'Symmetric parabola. At x=1, y=±2. Area=2∫₀¹√(4x)dx=4[x^(3/2)/(3/2)]₀¹=8/3 sq. units'},
+  {q:'Solve: dy/dx + y·cot x = 2cos x.',a:'IF=sin x. d/dx[y·sin x]=sin 2x. Integrate: y·sin x = −cos 2x/2 + C'},
+  {q:'Find shortest distance between r=i+2j+k+t(2i+j+2k) and r=2i+j−k+s(3i+5j+2k).',a:'b₁×b₂=−8i+2j+7k, |=√117. a₂−a₁=i−j−2k. d=24/√117=8√13/13 units'},
+  {q:'Find angle between planes x+2y+2z=5 and 3x+3y+z=1.',a:'n₁·n₂=11. |n₁|=3, |n₂|=√19. θ=cos⁻¹(11/3√19)'},
+  {q:'Bag has 4 red, 3 blue balls. 2 drawn randomly. Find P(both red).',a:'Total=⁷C₂=21. Fav=⁴C₂=6. P=6/21=2/7'},
+  {q:'Poisson: Average 5 misprints/page. Find P(exactly 2 misprints).',a:'λ=5, r=2. P(X=2)=e⁻⁵×25/2=12.5e⁻⁵≈0.0842'},
+  {q:'Coin tossed 10 times. Find mean, variance and P(X≥7).',a:'Mean=5, Var=2.5. P(X≥7)=(120+45+10+1)/1024=176/1024=11/64'},
+  {q:"Verify De Morgan's law and define a group with example.",a:'(A∪B)\'=A\'∩B\' verified using sets. (ℤ,+) is a group: closure ✓, assoc ✓, identity 0 ✓, inverse −a ✓'},
+];
+
+// Build chapters
+const chapDiv = document.getElementById('chapters');
+CHAPTERS.forEach(ch => {
+  const card = document.createElement('div');
+  card.className = `ch-card ${ch.cls}`;
+  card.id = ch.id;
+  const qasHtml = ch.qas.map((qa,qi) => {
+    const stepHtml = qa.steps.map(s=>`<li>${s}</li>`).join('');
+    return `<div class="qa">
+      <div class="qa-q" onclick="toggleQA(this)">
+        <div class="q-num">${qi+1}</div>
+        <div class="q-txt">${qa.q}</div>
+        <div class="q-arr">▾</div>
+      </div>
+      <div class="qa-ans">
+        <ul class="steps">
+          ${stepHtml}
+          <li class="ans-line">Answer: ${qa.ans}</li>
+        </ul>
+      </div>
+    </div>`;
+  }).join('');
+  card.innerHTML = `
+    <div class="ch-head" onclick="toggleCh(this)">
+      <div class="ch-ico">${ch.icon}</div>
+      <div class="ch-info">
+        <div class="ch-title">${ch.title}</div>
+        <div class="ch-sub">${ch.sub}</div>
+      </div>
+      <div class="ch-badge">${ch.qas.length} Questions</div>
+      <div class="ch-arr">▾</div>
+    </div>
+    <div class="ch-body">${qasHtml}</div>`;
+  chapDiv.appendChild(card);
+});
+
+// Build expected
+const expDiv = document.getElementById('expList');
+expDiv.innerHTML = EXPECTED.map((e,i)=>`
+  <div class="exp-item">
+    <div class="exp-q"><div class="exp-qn">${i+1}</div><div class="exp-qtxt">${e.q}</div></div>
+    <div class="exp-atxt">→ ${e.a}</div>
+  </div>`).join('');
+
+function toggleCh(head) {
+  const body = head.nextElementSibling;
+  const arr = head.querySelector('.ch-arr');
+  body.classList.toggle('open');
+  arr.classList.toggle('open');
+}
+function toggleQA(row) {
+  const ans = row.nextElementSibling;
+  const arr = row.querySelector('.q-arr');
+  ans.classList.toggle('open');
+  arr.classList.toggle('open');
+}
+
+function showAll(chip) {
+  setChip(chip);
+  document.getElementById('formulas').style.display='';
+  document.getElementById('chapters').style.display='';
+  document.getElementById('expected').style.display='';
+  document.querySelectorAll('.ch-card').forEach(c=>c.style.display='');
+}
+function showOnly(id, chip) {
+  setChip(chip);
+  document.getElementById('formulas').style.display = id==='formulas'?'':'none';
+  document.getElementById('expected').style.display = id==='expected'?'':'none';
+  const chapDiv = document.getElementById('chapters');
+  if(id==='formulas'||id==='expected'){
+    chapDiv.style.display='none';
+  } else {
+    chapDiv.style.display='';
+    document.querySelectorAll('.ch-card').forEach(c=>{
+      c.style.display = c.id===id ? '' : 'none';
+      if(c.id===id){ c.querySelector('.ch-head').click(); }
+    });
+  }
+}
+function setChip(chip) {
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active');
+}
+
+function filterAll(v) {
+  v = v.toLowerCase().trim();
+  if(!v){ showAll(document.querySelector('.chip')); return; }
+  document.getElementById('formulas').style.display='';
+  document.getElementById('expected').style.display='';
+  document.getElementById('chapters').style.display='';
+  document.querySelectorAll('.ch-card').forEach(card => {
+    const ch = CHAPTERS.find(c=>c.id===card.id);
+    const match = ch.title.toLowerCase().includes(v)||ch.sub.toLowerCase().includes(v)||
+      ch.qas.some(qa=>qa.q.toLowerCase().includes(v)||qa.ans.toLowerCase().includes(v)||qa.steps.some(s=>s.toLowerCase().includes(v)));
+    card.style.display = match ? '' : 'none';
+    if(match){
+      card.querySelector('.ch-body').classList.add('open');
+      card.querySelector('.ch-arr').classList.add('open');
+    }
+  });
+}
+</script>
+</body>
+</html>
